@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 MOVIES & ANIME HD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        netflixRed: '#e50914',
+                        darkBlack: '#000000',
+                        darkGray: '#181818',
+                        lightGray: '#b3b3b3'
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .scrollbar-red::-webkit-scrollbar {
+                height: 6px;
+            }
+            .scrollbar-red::-webkit-scrollbar-thumb {
+                background-color: #e50914;
+                border-radius: 3px;
+            }
+            .line-clamp-2 {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+<body class="bg-darkBlack text-white font-sans overflow-x-hidden">
+
+    <!-- ONLY SEARCH BAR & LOGO -->
+    <nav class="fixed top-0 left-0 right-0 flex justify-between items-center px-4 md:px-8 py-3 bg-black z-50 border-b border-gray-800">
+        <h1 class="text-netflixRed text-xl md:text-2xl font-black tracking-wider m-0">MOVIES & ANIME HD</h1>
+        <div class="flex items-center gap-2 md:gap-3">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="🔍 SEARCH MOVIE OR ANIME..." 
+                class="bg-[#2a2a2a] border-none text-white px-3 py-1.5 md:px-4 md:py-2 rounded-sm outline-none w-[180px] md:w-[320px] text-sm"
+            >
+            <button onclick="searchAll()" class="text-netflixRed hover:text-white transition">
+                <i class="fa-solid fa-search text-lg cursor-pointer"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- CONTENT AREA -->
+    <section class="px-4 md:px-8 py-6 mt-16">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4" id="contentContainer">
+            <!-- ALL MOVIES & ANIME HERE -->
+            
+            <!-- MOVIES -->
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="playMovie('tt0499549', 'Avatar')">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/kyeqWdyUXW608yl2u2P2fkjFqHo.jpg" alt="Avatar" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">MOVIE HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Avatar</h3>
+                    <span class="text-xs text-lightGray">2009</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="playMovie('tt0120338', 'Titanic')">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg" alt="Titanic" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">MOVIE HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Titanic</h3>
+                    <span class="text-xs text-lightGray">1997</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="playMovie('tt4154796', 'Avengers: Endgame')">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Avengers: Endgame" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">MOVIE HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Avengers: Endgame</h3>
+                    <span class="text-xs text-lightGray">2019</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="playMovie('tt0145487', 'Spider-Man')">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/gh4cZbhZxyTbgxQPxD0dOudNPTn.jpg" alt="Spider-Man" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">MOVIE HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Spider-Man</h3>
+                    <span class="text-xs text-lightGray">2002</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="playMovie('tt1375666', 'Inception')">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg" alt="Inception" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">MOVIE HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Inception</h3>
+                    <span class="text-xs text-lightGray">2010</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="playMovie('tt0816692', 'Interstellar')">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg" alt="Interstellar" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">MOVIE HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Interstellar</h3>
+                    <span class="text-xs text-lightGray">2014</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="playMovie('tt2488496', 'Jurassic World')">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/jjBgi2r5cRt36xF6iNUEhzscEcb.jpg" alt="Jurassic World" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">MOVIE HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Jurassic World</h3>
+                    <span class="text-xs text-lightGray">2015</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="playMovie('tt0371746', 'Iron Man')">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg" alt="Iron Man" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">MOVIE HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Iron Man</h3>
+                    <span class="text-xs text-lightGray">2008</span>
+                </div>
+            </div>
+
+            <!-- ANIME -->
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="showEpisodes('Naruto', 20)">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/z31G59c88m5Y8t9X7a8r6s5d4f3g2h1j0k9l8.jpg" alt="Naruto" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">ANIME HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Naruto</h3>
+                    <span class="text-xs text-lightGray">2002</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="showEpisodes('One Piece', 20)">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/4Fc5X0u9eR7Z6x5c4v3b2n1m0k9j8h7g6f5d4s3a2q1w0e.jpg" alt="One Piece" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">ANIME HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">One Piece</h3>
+                    <span class="text-xs text-lightGray">1999</span>
+                </div>
+            </div>
+
+            <div class="bg-darkGray rounded overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105 hover:shadow-[0_0_18px_rgba(229,9,20,0.7)] group" onclick="showEpisodes('Dragon Ball Z', 9)">
+                <div class="relative">
+                    <img src="https://image.tmdb.org/t/p/w500/3t9X7Y6W5U4T3S2R1Q0P9O8I7U6Y5T4R3E2W1Q0.jpg" alt="Dragon Ball Z" class="w-full h-[240px] md:h-[270px] object-cover group-hover:opacity-85 transition">
+                    <span class="absolute top-2 right-2 bg-netflixRed text-white text-xs px-2 py-0.5 rounded font-semibold">ANIME HD</span>
+                </div>
+                <div class="p-2 md:p-3 text-center">
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">Dragon Ball Z</h3>
+                    <span class="text-xs text-lightGray">1989</span>
+                </div>
+  </div>
+  
